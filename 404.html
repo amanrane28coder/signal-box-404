@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Signal Box No. 9 | Murkund Halt</title>
+<meta name="description" content="This page does not exist. The line through Murkund Halt closed in 1987 — but the signal box receiver still warms up.">
+<style>
+  :root{
+    --night:#0d0708;
+    --panel:#171013;
+    --panel-edge:#2b1d22;
+    --bone:#ece1cd;
+    --bone-dim:#b8a888;
+    --signal-red:#ff5c61;
+    --phosphor:#9dff7a;
+    --brass:#c9a35f;
+    --brass-dim:#8a6f3c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--night)}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #241118 0%, var(--night) 55%),
+      var(--night);
+    color:var(--bone);
+    font-family:Georgia,'Times New Roman',serif;
+    display:flex;flex-direction:column;align-items:center;
+    padding:24px 16px 48px;
+  }
+  a{color:var(--phosphor)}
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--phosphor);outline-offset:3px;
+  }
+
+  /* ---------- station nameboard ---------- */
+  .nameboard{
+    text-align:center;margin:12px 0 6px;
+  }
+  .nameboard .line-name{
+    font-family:'Courier New',monospace;
+    letter-spacing:.35em;text-transform:uppercase;
+    font-size:.72rem;color:var(--bone-dim);
+  }
+  .nameboard h1{
+    font-size:clamp(1.9rem,6vw,3.2rem);
+    letter-spacing:.14em;font-weight:400;
+    color:var(--bone);
+    text-transform:uppercase;
+    margin-top:6px;
+  }
+  .nameboard .closed{
+    display:inline-block;margin-top:10px;
+    border:1px solid var(--signal-red);color:var(--signal-red);
+    font-family:'Courier New',monospace;font-size:.75rem;
+    letter-spacing:.25em;padding:4px 12px;text-transform:uppercase;
+    transform:rotate(-2deg);
+  }
+
+  /* ---------- plain-language escape (always visible) ---------- */
+  .escape{
+    max-width:640px;width:100%;
+    background:var(--panel);border:1px solid var(--panel-edge);
+    border-left:4px solid var(--phosphor);
+    padding:16px 20px;margin:22px 0 8px;
+    font-size:1.02rem;line-height:1.55;
+  }
+  .escape strong{color:#fff}
+  .escape .req{
+    font-family:'Courier New',monospace;color:var(--signal-red);
+    word-break:break-all;
+  }
+  .escape nav{margin-top:10px;display:flex;gap:18px;flex-wrap:wrap}
+  .escape nav a{font-family:'Courier New',monospace;font-size:.95rem}
+
+  /* ---------- signal box panel ---------- */
+  .box{
+    max-width:640px;width:100%;
+    background:linear-gradient(180deg,#1a1116,#120a0e);
+    border:1px solid var(--panel-edge);
+    margin-top:18px;padding:26px 24px 22px;
+    position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,.55);
+  }
+  .lamp-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .lamp{
+    width:11px;height:11px;border-radius:50%;
+    background:var(--signal-red);
+    box-shadow:0 0 12px var(--signal-red);
+    animation:flicker 4.2s infinite;
+  }
+  @keyframes flicker{
+    0%,100%{opacity:1} 88%{opacity:1} 90%{opacity:.25} 92%{opacity:1}
+    95%{opacity:.4} 97%{opacity:1}
+  }
+  .lamp-label{
+    font-family:'Courier New',monospace;font-size:.72rem;
+    letter-spacing:.3em;text-transform:uppercase;color:var(--bone-dim);
+  }
+  .box h2{
+    font-weight:400;font-size:1.35rem;line-height:1.4;margin-bottom:8px;
+  }
+  .box p.story{color:var(--bone-dim);line-height:1.6;font-size:.99rem}
+
+  /* ---------- tuner ---------- */
+  .tuner{margin-top:24px}
+  .tuner label{
+    display:block;font-family:'Courier New',monospace;
+    font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;
+    color:var(--brass);margin-bottom:10px;
+  }
+  .dial-wrap{display:flex;align-items:center;gap:16px}
+  input[type=range]{
+    flex:1;-webkit-appearance:none;appearance:none;
+    height:6px;border-radius:3px;
+    background:linear-gradient(90deg,#3a2a20,var(--brass-dim),#3a2a20);
+    cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #e8cd8d, var(--brass) 60%, #6d5527);
+    border:2px solid #0d0708;
+    box-shadow:0 0 0 2px var(--brass-dim), 0 4px 10px rgba(0,0,0,.6);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:28px;height:28px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #e8cd8d, var(--brass) 60%, #6d5527);
+    border:2px solid #0d0708;
+    box-shadow:0 0 0 2px var(--brass-dim);
+  }
+  .readout{
+    font-family:'Courier New',monospace;font-size:1.25rem;
+    color:var(--phosphor);min-width:118px;text-align:right;
+  }
+  .readout small{display:block;font-size:.62rem;letter-spacing:.25em;color:var(--bone-dim)}
+  .meter{
+    height:8px;background:#241419;border:1px solid var(--panel-edge);
+    margin-top:14px;position:relative;overflow:hidden;
+  }
+  .meter > div{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,#5d7a4a,var(--phosphor));
+    transition:width .12s linear;
+  }
+  .meter-label{
+    font-family:'Courier New',monospace;font-size:.68rem;
+    letter-spacing:.25em;color:var(--bone-dim);margin-top:6px;
+    text-transform:uppercase;display:flex;justify-content:space-between;
+  }
+
+  /* ---------- transmission ---------- */
+  .transmission{
+    margin-top:24px;position:relative;
+    border:1px dashed #3d2731;padding:20px;min-height:170px;
+    background:#0a0507;overflow:hidden;
+  }
+  #staticCanvas{
+    position:absolute;inset:0;width:100%;height:100%;
+    opacity:.5;pointer-events:none;
+  }
+  .transmission .stamp{
+    position:absolute;top:10px;right:12px;
+    font-family:'Courier New',monospace;font-size:.65rem;
+    letter-spacing:.25em;color:var(--signal-red);
+    border:1px solid var(--signal-red);padding:2px 8px;
+    text-transform:uppercase;opacity:0;transition:opacity .4s;
+  }
+  .transmission.locked .stamp{opacity:1}
+  .transmission .log{
+    position:relative;font-size:1.05rem;line-height:1.75;
+    color:var(--bone);white-space:pre-wrap;word-wrap:break-word;
+  }
+  .transmission .log .meta{
+    font-family:'Courier New',monospace;font-size:.75rem;
+    letter-spacing:.2em;color:var(--brass);text-transform:uppercase;
+  }
+  .hint{
+    margin-top:10px;font-family:'Courier New',monospace;
+    font-size:.75rem;color:var(--bone-dim);letter-spacing:.08em;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+  .controls button{
+    background:transparent;border:1px solid var(--brass-dim);
+    color:var(--brass);font-family:'Courier New',monospace;
+    font-size:.8rem;letter-spacing:.15em;padding:9px 16px;
+    cursor:pointer;text-transform:uppercase;
+  }
+  .controls button:hover{border-color:var(--brass);color:#e8cd8d}
+  .controls button[aria-pressed="true"]{
+    background:var(--brass);color:#171013;
+  }
+
+  footer{
+    max-width:640px;width:100%;margin-top:26px;
+    font-family:'Courier New',monospace;font-size:.7rem;
+    color:#6f6152;line-height:1.7;letter-spacing:.04em;
+  }
+  footer a{color:#8fae7d}
+
+  @media (prefers-reduced-motion: reduce){
+    .lamp{animation:none}
+    .meter > div{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nameboard">
+  <div class="line-name">Western Ghost Line &middot; Est. 1911</div>
+  <h1>Murkund Halt</h1>
+  <span class="closed">Line closed &middot; 1987</span>
+</header>
+
+<section class="escape" aria-label="What happened and how to get back">
+  <p><strong>Error 404 — this page doesn't exist.</strong>
+  You asked for <span class="req" id="reqPath">this address</span>, and there is no such page here — like a train for a station that closed in 1987. Nothing is broken on your side.</p>
+  <nav aria-label="Working pages">
+    <a href="https://amanrane28coder.github.io/signal-box-404/">Go to the home page</a>
+    <a href="https://amanrane28coder.github.io/signal-box-404/404.html">About this signal box</a>
+    <a href="#" id="backLink">Go back one page</a>
+  </nav>
+</section>
+
+<main class="box">
+  <div class="lamp-row">
+    <span class="lamp" aria-hidden="true"></span>
+    <span class="lamp-label">Signal Box No. 9 &middot; Receiver warming</span>
+  </div>
+
+  <h2>The signalman left one last transmission.</h2>
+  <p class="story">
+    When the line closed, the last signalman at Murkund Halt logged a final message
+    on the box receiver and walked home in the rain. The recording is still in the
+    static — sweep the tuner, find his frequency, and hear what he left for whoever
+    arrived at a platform that no longer exists.
+  </p>
+
+  <div class="tuner">
+    <label for="dial">Receiver tuner — sweep the band</label>
+    <div class="dial-wrap">
+      <input type="range" id="dial" min="880" max="1080" step="1" value="880"
+             aria-describedby="signalState">
+      <div class="readout"><span id="freq">88.0</span><small>signal band</small></div>
+    </div>
+    <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+    <div class="meter-label">
+      <span>Signal strength</span>
+      <span id="signalState" role="status">only static…</span>
+    </div>
+  </div>
+
+  <div class="transmission" id="transmissionBox">
+    <span class="stamp">Signal locked</span>
+    <canvas id="staticCanvas" width="600" height="200" aria-hidden="true"></canvas>
+    <p class="log" id="logText"><span class="meta">Log of the last signalman — recovering…</span>
+&nbsp;</p>
+  </div>
+  <p class="hint">Keyboard: focus the tuner and use the arrow keys. The closer the signal, the clearer the log.</p>
+
+  <div class="controls">
+    <button type="button" id="soundToggle" aria-pressed="false">Sound: off</button>
+  </div>
+</main>
+
+<footer>
+  <p>
+    Built for the 404 Hackathon (team Void) inside the sprint window, 30 Nov 2026.
+    Disclosure: no external assets — no images, no webfonts, no libraries; every word,
+    style and line of code lives in this one file. AI assistance (Muse) was used to
+    write code under the builder's direction; the idea, the place and the checks are the builder's.
+    Any missing address on this site serves this page with a true HTTP 404.
+  </p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* --- show the address the visitor actually asked for --- */
+  var reqPath = document.getElementById('reqPath');
+  try { reqPath.textContent = decodeURIComponent(window.location.pathname); }
+  catch(e){ reqPath.textContent = window.location.pathname; }
+
+  /* --- back link that also works with zero history --- */
+  var backLink = document.getElementById('backLink');
+  backLink.addEventListener('click', function(ev){
+    ev.preventDefault();
+    if (window.history.length > 1) { window.history.back(); }
+    else { window.location.href = '/'; }
+  });
+
+  /* --- the hidden frequency (one of a few, chosen per visit) --- */
+  var spots = [917, 947, 983, 1013, 1049];
+  var target = spots[Math.floor(Math.random() * spots.length)];
+
+  var dial = document.getElementById('dial');
+  var freqEl = document.getElementById('freq');
+  var meterFill = document.getElementById('meterFill');
+  var signalState = document.getElementById('signalState');
+  var logText = document.getElementById('logText');
+  var box = document.getElementById('transmissionBox');
+  var canvas = document.getElementById('staticCanvas');
+  var ctx = canvas.getContext('2d');
+
+  var fullLog =
+    "LOG OF THE LAST SIGNALMAN — MURKUND HALT\n" +
+    "14 October 1987, 11:47 pm. Rain.\n\n" +
+    "Last train has passed. They are taking up the rails on Monday, " +
+    "so I am logging this where the night staff will find it: in the static.\n\n" +
+    "If you are reading this, you came looking for a train that does not run, " +
+    "to a platform that is not here. That is not a wasted journey. " +
+    "It means the line is still on somebody's map.\n\n" +
+    "The working lines are few now. The home signal will take you back. " +
+    "Mind the gap between the page you wanted and the page you found.\n\n" +
+    "— S. K. Verma, signalman, Box No. 9. Signing off.";
+
+  var SCRAMBLE = "▓▒░#%@/\\|<>*+=";
+  var locked = false;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function proximity(v){
+    var d = Math.abs(v - target);
+    return Math.max(0, 1 - d / 55);   /* 0 = pure static, 1 = on frequency */
+  }
+
+  function renderLog(p){
+    if (locked) { return; }
+    var out = "";
+    for (var i = 0; i < fullLog.length; i++){
+      var ch = fullLog.charAt(i);
+      if (ch === "\n" || ch === " ") { out += ch; continue; }
+      /* characters near the start resolve first; proximity resolves the rest */
+      var threshold = (i / fullLog.length) * 0.55 + p * 0.55;
+      if (Math.random() < threshold) { out += ch; }
+      else { out += SCRAMBLE.charAt(Math.floor(Math.random() * SCRAMBLE.length)); }
+    }
+    logText.textContent = out;
+  }
+
+  function drawStatic(p){
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    var alpha = 0.55 * (1 - p);
+    if (alpha <= 0.01) { return; }
+    var img = ctx.createImageData(w, h);
+    var data = img.data;
+    for (var i = 0; i < data.length; i += 4){
+      var v = Math.random() * 255;
+      data[i] = v; data[i+1] = v; data[i+2] = v;
+      data[i+3] = alpha * 90;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function update(){
+    var v = parseInt(dial.value, 10);
+    var p = proximity(v);
+    freqEl.textContent = (v / 10).toFixed(1);
+    meterFill.style.width = Math.round(p * 100) + "%";
+
+    if (!locked && Math.abs(v - target) <= 2){
+      locked = true;
+      box.classList.add('locked');
+      logText.textContent = fullLog;
+      signalState.textContent = "signal locked — the log is clear";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.style.opacity = "0";
+      if (soundOn) { tone(); }
+      return;
+    }
+    if (!locked){
+      if (p > 0.85) { signalState.textContent = "a voice, almost…"; }
+      else if (p > 0.55) { signalState.textContent = "something under the static…"; }
+      else if (p > 0.25) { signalState.textContent = "a faint carrier wave…"; }
+      else { signalState.textContent = "only static…"; }
+      renderLog(p);
+      if (!reduceMotion) { drawStatic(p); }
+      if (soundOn) { setNoiseLevel(1 - p); }
+    }
+  }
+
+  dial.addEventListener('input', update);
+
+  /* gentle idle static drift so the panel feels alive (off with reduced motion) */
+  var idleTimer = null;
+  if (!reduceMotion){
+    idleTimer = setInterval(function(){
+      if (!locked) { drawStatic(proximity(parseInt(dial.value, 10))); renderLog(proximity(parseInt(dial.value, 10))); }
+    }, 420);
+  }
+
+  /* --- optional sound: generated static, OFF by default --- */
+  var soundOn = false, audioCtx = null, noiseGain = null;
+  var soundBtn = document.getElementById('soundToggle');
+
+  function setNoiseLevel(level){
+    if (noiseGain && audioCtx) {
+      noiseGain.gain.setTargetAtTime(level * 0.12, audioCtx.currentTime, 0.08);
+    }
+  }
+  function tone(){
+    if (!audioCtx) { return; }
+    var osc = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    osc.type = "sine"; osc.frequency.value = 660;
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.7);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.75);
+  }
+  soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.textContent = soundOn ? "Sound: on" : "Sound: off";
+    if (soundOn){
+      if (!audioCtx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { soundOn = false; soundBtn.textContent = "Sound: unavailable"; return; }
+        audioCtx = new AC();
+        var len = audioCtx.sampleRate * 1.2;
+        var buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        var ch = buffer.getChannelData(0);
+        for (var i = 0; i < len; i++){ ch[i] = Math.random() * 2 - 1; }
+        var src = audioCtx.createBufferSource();
+        src.buffer = buffer; src.loop = true;
+        noiseGain = audioCtx.createGain(); noiseGain.gain.value = 0;
+        src.connect(noiseGain); noiseGain.connect(audioCtx.destination);
+        src.start();
+      }
+      audioCtx.resume();
+      if (!locked) { setNoiseLevel(1 - proximity(parseInt(dial.value, 10))); }
+    } else if (noiseGain) {
+      setNoiseLevel(0);
+    }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
