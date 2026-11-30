@@ -290,7 +290,7 @@
   backLink.addEventListener('click', function(ev){
     ev.preventDefault();
     if (window.history.length > 1) { window.history.back(); }
-    else { window.location.href = '/'; }
+    else { window.location.href = 'https://amanrane28coder.github.io/signal-box-404/'; }
   });
 
   /* --- the hidden frequency (one of a few, chosen per visit) --- */
@@ -420,7 +420,7 @@
     if (soundOn){
       if (!audioCtx){
         var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) { soundOn = false; soundBtn.textContent = "Sound: unavailable"; return; }
+        if (!AC) { soundOn = false; soundBtn.setAttribute('aria-pressed', 'false'); soundBtn.textContent = "Sound: unavailable"; return; }
         audioCtx = new AC();
         var len = audioCtx.sampleRate * 1.2;
         var buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
